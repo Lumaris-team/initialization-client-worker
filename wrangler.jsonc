@@ -1,29 +1,22 @@
 {
-  // Principal informations
-  "name": "worker_name",
+  "name": "initialization-client-worker",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-19",
-  "workers_dev": true,
   "compatibility_flags": ["nodejs_compat"],
 
-  // Static site
-  "assets": {
-    "directory": "./src/frontend",
-    "binding": "ASSETS"
-  },
+  // Public, but useless without a code confirmed by admin-worker.
+  "workers_dev": true,
+  "preview_urls": false,
 
-  // Observability
+  // Secrets written by admin-worker when it deploys this worker:
+  // ACCOUNT_USERNAME, ADMIN_SESSION_KEY, CLOUDFLARE_ACCOUNT_TOKEN,
+  // CLOUDFLARE_ACCOUNT_ID.
+  "vars": { "ADMIN_URL": "https://admin.lumaris.fr.eu.org" },
+
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
-    "logs": {
-      "enabled": true,
-      "head_sampling_rate": 1,
-      "invocation_logs": true
-    },
-    "traces": {
-      "enabled": true,
-      "head_sampling_rate": 1
-    }
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false },
+    "traces": { "enabled": false }
   }
 }

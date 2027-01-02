@@ -1,16 +1,20 @@
 {
-  "name": "repository-template",
+  "name": "initialization-client-worker",
   "version": "1.0.0",
-  "description": "Cloudflare Workers repository template",
+  "private": true,
+  "description": "Installation d'un compte client Lumaris",
+  "type": "module",
   "packageManager": "npm@11.16.0",
-  "engines": {
-    "node": ">=20"
-  },
+  "engines": { "node": ">=22.18" },
   "main": "src/index.ts",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "test": "echo \"Tests not configured yet\" && exit 0"
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@babel/standalone": "^7.29.21"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261229.1",
